@@ -13,7 +13,7 @@ permissions:
 jobs:
   gitleaks:
     name: Secret Scanning (Gitleaks)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -29,7 +29,7 @@ jobs:
 
   bandit:
     name: Python SAST (Bandit)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -90,7 +90,7 @@ jobs:
 
   dependency-audit:
     name: Dependency Audit (Safety & pip-audit)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -130,7 +130,7 @@ jobs:
 
   container-security:
     name: Container Security (Trivy)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
